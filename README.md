@@ -53,8 +53,29 @@ you open another card in the same tab.
 
 ## Install
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and select this folder.
+The extension is not packaged, so you load its folder with Chrome's developer mode. It needs Chrome 133 or later.
+
+1. Get the code. Either clone it:
+
+   ```sh
+   git clone https://github.com/jlp277/better-tcgplayer.git
+   ```
+
+   Or, on the [GitHub page](https://github.com/jlp277/better-tcgplayer), click **Code**, then **Download ZIP**, and unzip it.
+2. Put the folder where you want to keep it. Chrome runs the extension from there, so it stops working if you delete
+   the folder. If you move it, Chrome treats it as a different extension, without your settings and watchlists.
+3. Open `chrome://extensions` in Chrome.
+4. Turn on **Developer mode**, at the top right.
+5. Click **Load unpacked**, at the top left, and select the folder that has `manifest.json` in it.
+6. Reload any TCGplayer tabs that were already open.
+
+### Update
+
+1. Run `git pull` in the folder, or download the ZIP again and replace the files in the same folder.
+2. On `chrome://extensions`, click the reload arrow on the Better TCGPlayer card.
+3. Reload your TCGplayer tabs.
+
+Do not click **Remove** to update. That deletes your settings and watchlists.
 
 ## Files
 
