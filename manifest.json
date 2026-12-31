@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Better TCGPlayer",
+  "version": "0.14.0",
+  "description": "Seller info, price comparison, seller filters, watchlists, a cart and orders panel, and dark mode for TCGplayer listings.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://store.tcgplayer.com/myaccount/*",
+    "https://www.tcgplayer.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tcgplayer.com/*"
+      ],
+      "js": [
+        "page-list.js",
+        "request.js",
+        "site-cart.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.tcgplayer.com/*"
+      ],
+      "js": [
+        "dark.js",
+        "settings.js",
+        "fetch.js",
+        "saved.js",
+        "sellers.js",
+        "versions.js",
+        "search.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.tcgplayer.com/*"
+      ],
+      "js": [
+        "market.js",
+        "dom.js",
+        "settings-dialog.js",
+        "cart.js",
+        "watchlists.js",
+        "watch-menu.js",
+        "orders.js",
+        "cards.js",
+        "bulbapedia.js",
+        "pokemon.js",
+        "about.js",
+        "chart.js",
+        "panel.js",
+        "printings.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "133"
+}

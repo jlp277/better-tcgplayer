@@ -1,0 +1,1567 @@
+/* Colours used in more than one place. dark.js uses names such as --tsi-bg--x, so avoid those. */
+
+:root {
+  --tsi-color-border: light-dark(#d4d7e2, #43454f);
+  --tsi-color-muted: light-dark(#5e616c, #b4b6bd);
+  --tsi-color-surface: light-dark(#fff, #212121);
+  --tsi-color-link: light-dark(#0835db, #8fa5f5);
+  --tsi-color-text: light-dark(#121212, #e6e6e6);
+}
+
+/* Filters, in the listings toolbar. Sizes and colours match its "Sort By" select. */
+
+.tsi-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 8px 12px 0 auto;
+}
+
+.tsi-filters [hidden] {
+  display: none;
+}
+
+.tsi-filters input {
+  width: 112px;
+  appearance: textfield;
+}
+
+.tsi-filters :is(input, select) {
+  display: block;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 8px;
+  background: var(--tsi-color-surface);
+  color: var(--tsi-color-muted);
+  font: 400 16px/24px Inter, Arial, sans-serif;
+}
+
+.tsi-filters label:has(select) {
+  position: relative;
+}
+
+.tsi-filters select {
+  padding-right: 40px;
+  appearance: none;
+}
+
+.tsi-filters label:has(select)::after {
+  position: absolute;
+  right: 16px;
+  bottom: 19px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--tsi-color-muted);
+  border-width: 0 2px 2px 0;
+  content: "";
+  pointer-events: none;
+  rotate: 45deg;
+}
+
+.tsi-filters input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.tsi-filters input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.tsi-filters input:not(:placeholder-shown) {
+  border-color: light-dark(#0835db, #4a6cf0);
+  color: var(--tsi-color-link);
+}
+
+/* Font, size and colour are inherited from the seller row. */
+.tsi-badge {
+  align-self: center;
+}
+
+.product-details__listings-toolbar-total .tsi-status {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.tsi-version {
+  color: light-dark(#a36302, #f0b860);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tsi-marks {
+  display: inline-flex;
+  align-self: center;
+  margin: 0 8px;
+}
+
+.listing-item[data-tsi-mark="favorite"] > section {
+  box-shadow: inset 4px 0 #f2a600;
+}
+
+.listing-item[data-tsi-mark="blocked"] {
+  opacity: 0.45;
+}
+
+.tsi-blocked {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tsi-blocked[hidden] {
+  display: none;
+}
+
+.tsi-cost,
+.tsi-market {
+  color: var(--tsi-color-muted);
+  font-size: 13px;
+}
+
+.tsi-cost {
+  margin-top: 4px;
+  color: var(--tsi-color-text);
+  font-weight: 600;
+}
+
+.tsi-market--under {
+  color: light-dark(#00782a, #a1e8b5);
+}
+
+.tsi-more:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+/* The list loads more as you scroll, so it has no pages. */
+[data-tsi-scroll] [data-testid="details-pagination"],
+[data-tsi-scroll] .product-details__listings-toolbar__options-listings-per-page {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .product-details__listings-toolbar:has(.tsi-filters) {
+    flex-wrap: wrap;
+  }
+
+  .tsi-filters {
+    order: 1;
+    width: 100%;
+    margin: 12px 0;
+  }
+}
+
+/* Icons: hearts for cards, stars and blocks for sellers. */
+
+.tsi-icon {
+  display: inline-flex;
+  flex: none;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--tsi-color-muted);
+  cursor: pointer;
+}
+
+.tsi-icon path {
+  fill: currentColor;
+}
+
+.tsi-icon:is(.tsi-icon--heart, .tsi-icon--star):not([aria-pressed="true"]) path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.tsi-icon:is(.tsi-icon--heart, .tsi-icon--block):is(:hover, [aria-pressed="true"]) {
+  color: light-dark(#d6293e, #ff7a88);
+}
+
+.tsi-icon--info:hover {
+  color: var(--tsi-color-link);
+}
+
+.tsi-icon--star:is(:hover, [aria-pressed="true"]) {
+  color: light-dark(#b87900, #f2c04d);
+}
+
+/* On a search result, on the corner of the card. */
+
+.search-result .product-card,
+.search-result .list-view-product-card {
+  position: relative;
+}
+
+.search-result :is(.tsi-icon--heart, .tsi-icon--info) {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--tsi-color-surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+}
+
+.search-result .tsi-icon--info {
+  left: 44px;
+}
+
+@media (hover: hover) {
+  :is(.product-card, .list-view-product-card):not(:hover)
+    > :is(.tsi-icon--heart[aria-pressed="false"], .tsi-icon--info):not(:focus-visible) {
+    opacity: 0;
+  }
+}
+
+h1 > .tsi-icon--info {
+  vertical-align: middle;
+}
+
+h1 > .tsi-icon--heart {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+h1 > :is(.tsi-icon--heart, .tsi-icon--info) svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* On a listing, left of the quantity. */
+.add-to-cart__wrapped:has(> .tsi-icon--heart) {
+  position: relative;
+}
+
+.add-to-cart__wrapped > .tsi-icon--heart {
+  position: absolute;
+  top: 10px;
+  right: 100%;
+  margin-right: 8px;
+}
+
+/* Versions of the card on this page. */
+
+.tsi-printings {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.tsi-printing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 8px;
+  color: var(--tsi-color-text);
+  font: 400 13px/18px Inter, Arial, sans-serif;
+  text-decoration: none;
+}
+
+a.tsi-printing:hover {
+  border-color: var(--tsi-color-link);
+}
+
+.tsi-printing img {
+  height: 42px;
+  margin-left: -6px;
+}
+
+.tsi-printing span > * {
+  display: block;
+}
+
+/* The panel. Above the page, below the site's own drawers and dialogs. */
+
+.tsi-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: calc(100vh - 64px);
+  border-top: 1px solid var(--tsi-color-border);
+  background: var(--tsi-color-surface);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 20%);
+  color: var(--tsi-color-text);
+  font: 400 14px/20px Inter, Arial, sans-serif;
+}
+
+/* The same height whatever it shows, until it is resized. */
+[data-tsi-panel="open"] .tsi-panel {
+  height: var(--tsi-panel-size, min(492px, 75vh));
+}
+
+/* Over the top edge. */
+.tsi-panel__resizer {
+  position: absolute;
+  inset: -5px 0 auto;
+  z-index: 1;
+  height: 10px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.tsi-panel__resizer::before {
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 2px;
+  content: "";
+}
+
+.tsi-panel__resizer:is(:hover, :active, :focus-visible)::before {
+  background: var(--tsi-color-link);
+}
+
+.tsi-panel__resizer:focus-visible {
+  outline: none;
+}
+
+/* Lets the end of the page scroll clear of the panel. */
+[data-tsi-panel] body {
+  padding-bottom: var(--tsi-panel-height);
+}
+
+[data-tsi-panel="closed"] :is(.tsi-panel__resizer, .tsi-panel__tools, .tsi-panel__note, .tsi-panel__empty, .tsi-panel__cards),
+.tsi-panel [hidden] {
+  display: none;
+}
+
+.tsi-panel button:not(.tsi-icon, .tsi-offer__button) {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tsi-panel__bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+/* visibility, because a chat with no layout might not open. */
+[data-tsi-hide-chat] #forethought-chat {
+  visibility: hidden !important;
+}
+
+/* The space on the right is for the site's chat button. */
+[data-tsi-panel="closed"]:not([data-tsi-hide-chat]) .tsi-panel__bar {
+  padding-right: 96px;
+}
+
+.tsi-panel .tsi-panel__summary {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  height: 48px;
+  padding: 0 0 0 24px;
+  color: inherit;
+  font-weight: 600;
+}
+
+[data-tsi-panel="open"] .tsi-panel .tsi-panel__summary {
+  flex: none;
+}
+
+.tsi-panel__thumbnails {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tsi-panel__thumbnails img {
+  flex: none;
+  height: 36px;
+  border-radius: 2px;
+}
+
+.tsi-panel__summary > :last-child {
+  flex: none;
+}
+
+.tsi-panel__summary span:empty {
+  display: none;
+}
+
+.tsi-panel__summary::before {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border: solid var(--tsi-color-muted);
+  border-width: 2px 0 0 2px;
+  content: "";
+  rotate: 45deg;
+}
+
+.tsi-panel__summary[aria-expanded="true"]::before {
+  margin-top: -4px;
+  rotate: 225deg;
+}
+
+.tsi-panel__watched {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tsi-panel :is(.tsi-panel__watched, .tsi-panel__filter) path {
+  fill: light-dark(#d6293e, #ff7a88);
+}
+
+.tsi-panel .tsi-panel__coming {
+  flex: none;
+  padding: 0 16px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.tsi-panel__checkout {
+  margin-left: auto;
+}
+
+.tsi-panel__checkout[hidden] + .tsi-icon {
+  margin-left: auto;
+}
+
+.tsi-panel__checkout,
+.tsi-panel .tsi-panel__note button {
+  color: var(--tsi-color-link);
+}
+
+.tsi-panel__tools {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+}
+
+.tsi-panel__filters,
+.tsi-panel__setting {
+  display: flex;
+  align-items: center;
+}
+
+/* One control with a part for each setting. */
+.tsi-panel__choices {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 8px;
+}
+
+.tsi-panel__setting {
+  gap: 4px;
+  min-width: 0;
+}
+
+.tsi-panel__choices > * {
+  padding: 0 8px 0 12px;
+}
+
+.tsi-panel__choices > * + * {
+  border-left: 1px solid var(--tsi-color-border);
+}
+
+.tsi-panel__setting > span {
+  color: var(--tsi-color-muted);
+  font-weight: 600;
+}
+
+.tsi-panel__filters {
+  gap: 4px;
+}
+
+.tsi-panel button.tsi-panel__filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  color: var(--tsi-color-muted);
+  font-weight: 600;
+}
+
+.tsi-panel .tsi-panel__filter[aria-pressed="true"] {
+  background: var(--tsi-color-border);
+  color: var(--tsi-color-text);
+}
+
+.tsi-panel__filter svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tsi-panel__count {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.tsi-panel__count:empty {
+  display: none;
+}
+
+/* The list picker and the heart of the Watching button look like one button. */
+.tsi-panel .tsi-panel__filter:has(+ .tsi-panel__picker:not([hidden])) {
+  align-self: stretch;
+  padding-right: 2px;
+  border-radius: 14px 0 0 14px;
+
+  .tsi-panel__count {
+    display: none;
+  }
+
+  /* Still there for screen readers. */
+  .tsi-panel__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.tsi-panel .tsi-panel__picker {
+  max-width: 240px;
+  margin-left: -4px; /* the gap between the filters */
+  border-right: 8px solid var(--tsi-color-border); /* padding would not move the arrow */
+  border-radius: 0 14px 14px 0;
+  background: var(--tsi-color-border);
+  font-weight: 600 !important;
+  text-overflow: ellipsis;
+}
+
+/* Orders are apart from the rest: All does not include them. */
+.tsi-panel__filter[data-filter="ordered"] {
+  position: relative;
+  margin-left: 13px;
+}
+
+.tsi-panel__filter[data-filter="ordered"]::before {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: -9px;
+  border-left: 1px solid var(--tsi-color-border);
+  content: "";
+}
+
+.tsi-panel select {
+  min-width: 0;
+  field-sizing: content;
+  height: 28px;
+  border: 0;
+  background: var(--tsi-color-surface);
+  color: inherit;
+  font: 400 14px/20px Inter, Arial, sans-serif !important; /* the site sets a size for every select */
+  cursor: pointer;
+}
+
+.tsi-panel .tsi-panel__direction {
+  padding: 0 4px;
+  color: inherit;
+}
+
+.tsi-panel__note:not(:empty) {
+  padding: 8px 24px 16px;
+  color: var(--tsi-color-muted);
+}
+
+.tsi-panel__empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--tsi-color-muted);
+}
+
+.tsi-panel__empty svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.tsi-settings {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 16px 24px 24px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 12px;
+  background: var(--tsi-color-surface);
+  color: var(--tsi-color-text);
+  font: 400 14px/20px Inter, Arial, sans-serif;
+  overflow: auto;
+}
+
+.tsi-settings::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.tsi-settings [hidden] {
+  display: none;
+}
+
+.tsi-settings :is(h2, h3) {
+  margin: 0;
+  color: inherit;
+  font: 600 18px/24px Inter, Arial, sans-serif;
+}
+
+.tsi-settings h3 {
+  margin: 16px 0 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tsi-color-border);
+  font-size: 14px;
+}
+
+.tsi-settings__head,
+.tsi-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tsi-settings__head {
+  margin-bottom: 8px;
+}
+
+.tsi-settings--tabbed .tsi-settings__head {
+  margin-bottom: 0;
+}
+
+.tsi-settings__row {
+  min-height: 40px;
+}
+
+.tsi-settings .tsi-settings__row :is(input, select) {
+  width: 150px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 6px;
+  background: var(--tsi-color-surface);
+  color: inherit;
+  font: 400 14px/20px Inter, Arial, sans-serif !important; /* the site sets a size for every select */
+}
+
+/* Stays at the same height on the page when another tab is taller. */
+.tsi-settings--tabbed {
+  max-height: calc(88vh - 16px);
+  margin-top: 12vh;
+}
+
+.tsi-tabs {
+  display: flex;
+  gap: 20px;
+  margin: 0 -24px 12px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--tsi-color-border);
+}
+
+.tsi-settings .tsi-tabs__tab {
+  margin-bottom: -1px; /* over the line below the tabs */
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--tsi-color-muted);
+  font: 600 14px/20px Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.tsi-settings .tsi-tabs__tab:hover {
+  color: inherit;
+}
+
+.tsi-settings .tsi-tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--tsi-color-link);
+  color: var(--tsi-color-text);
+}
+
+.tsi-settings__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* The watchlists in the settings. Looks like the menu under a heart. */
+
+.tsi-lists {
+  margin-top: 16px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tsi-lists__row,
+.tsi-lists__new {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+.tsi-lists__row > span {
+  flex: none;
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+}
+
+.tsi-lists__row > .tsi-lists__count {
+  min-width: 16px;
+  text-align: right;
+}
+
+.tsi-lists__actions {
+  display: flex;
+  flex: none;
+}
+
+.tsi-lists__actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tsi-lists__actions .tsi-icon:hover {
+  color: inherit;
+}
+
+.tsi-lists__actions .tsi-icon--remove:hover {
+  color: light-dark(#d6293e, #ff7a88);
+}
+
+.tsi-lists__actions .tsi-icon:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .tsi-lists__row:not(:hover, :focus-within) .tsi-lists__actions {
+    opacity: 0;
+  }
+}
+
+/* The form for a new list, in both places. */
+
+.tsi-lists__new {
+  border-top: 1px solid var(--tsi-color-border);
+}
+
+.tsi-lists__new::before {
+  flex: none;
+  width: 14px;
+  color: var(--tsi-color-muted);
+  font-size: 18px;
+  text-align: center;
+  content: "+";
+}
+
+.tsi-settings :is(.tsi-lists__row, .tsi-lists__new) input {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none; /* the whole row is highlighted instead */
+  background: none;
+  color: inherit;
+  font: 400 14px/20px Inter, Arial, sans-serif;
+  text-overflow: ellipsis;
+}
+
+.tsi-settings .tsi-lists__new button {
+  padding: 0;
+  border: 0;
+}
+
+/* Enter still works when the button is hidden. */
+.tsi-settings .tsi-lists__new input:placeholder-shown + button {
+  display: none;
+}
+
+/* The menu under a heart. Shares the look of the settings. Placed by watch-menu.js. */
+
+.tsi-watch {
+  position: fixed;
+  inset: auto;
+  width: 240px;
+  margin: 0;
+  padding: 0;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+}
+
+/* Unlike a dialog, it leaves the page as it is. */
+.tsi-watch::backdrop {
+  background: none;
+}
+
+.tsi-watch:focus {
+  outline: none;
+}
+
+.tsi-watch h2 {
+  padding: 10px 16px 2px;
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Each row goes from edge to edge, with its text in line with the others. */
+.tsi-watch__lists {
+  max-height: 224px;
+  padding-bottom: 4px;
+  overflow: auto;
+}
+
+.tsi-watch :is(.tsi-checkbox, .tsi-lists__new) {
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 16px;
+}
+
+.tsi-watch .tsi-checkbox input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.tsi-watch .tsi-checkbox span {
+  min-width: 0;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.tsi-watch__stop {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-top: 1px solid var(--tsi-color-border);
+  background: none;
+  color: var(--tsi-color-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tsi-watch__stop:focus-visible {
+  outline-offset: -2px;
+}
+
+.tsi-watch :is(.tsi-checkbox, .tsi-watch__stop):hover,
+.tsi-lists__row:is(:hover, :focus-within),
+.tsi-lists__new:focus-within {
+  background: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 6%));
+}
+
+.tsi-watch__stop:hover {
+  color: inherit;
+}
+
+/* More about a card. Shares the look of the settings. */
+
+.tsi-about {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The art stays in place, at full height, while the text beside it scrolls. */
+.tsi-about[open] {
+  --tsi-about-height: min(860px, 100vh - 34px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 520px);
+  height: var(--tsi-about-height);
+  overflow: hidden;
+}
+
+.tsi-about__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(var(--tsi-about-height) * 0.72, 50vw); /* the shape of a card */
+  height: 100%;
+  min-height: 0;
+  padding: 16px;
+}
+
+.tsi-about__art img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4.5% / 3.2%; /* hides the white corners of the picture */
+}
+
+.tsi-about__info {
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 0 24px 24px 8px;
+  overflow: auto;
+}
+
+.tsi-about .tsi-settings__head {
+  position: sticky;
+  top: 0;
+  padding: 16px 0 8px;
+  background: var(--tsi-color-surface);
+}
+
+@media (max-width: 767px) {
+  .tsi-about[open] {
+    display: block;
+    height: auto;
+    overflow: auto;
+  }
+
+  .tsi-about__art {
+    width: auto;
+    height: 45vh;
+    padding-bottom: 0;
+  }
+
+  .tsi-about__info {
+    padding-left: 24px;
+    overflow: visible;
+  }
+}
+
+.tsi-about dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.tsi-about :is(dt, .tsi-about__note) {
+  color: var(--tsi-color-muted);
+}
+
+.tsi-about dd {
+  margin: 0;
+}
+
+.tsi-about p {
+  margin: 8px 0 0;
+}
+
+.tsi-about summary {
+  margin-top: 8px;
+  color: var(--tsi-color-link);
+  cursor: pointer;
+}
+
+.tsi-about cite {
+  margin-left: 6px;
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.tsi-about__note {
+  font-size: 12px;
+}
+
+.tsi-about a {
+  color: var(--tsi-color-link);
+}
+
+.tsi-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.tsi-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+/* A column for each card. The first row is for headings. */
+.tsi-panel__cards {
+  --tsi-card-width: 184px;
+  --tsi-image-height: 124px;
+  display: grid;
+  grid-auto-columns: var(--tsi-card-width);
+  grid-auto-flow: column;
+  grid-auto-rows: max-content; /* or rows shrink to nothing when the panel is full */
+  align-content: start;
+  column-gap: 24px;
+  flex: 1;
+  min-height: 0;
+  padding: 12px 24px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.tsi-panel__cards--large {
+  --tsi-card-width: 240px;
+  --tsi-image-height: 292px;
+}
+
+.tsi-panel__seller {
+  grid-row: 1;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--tsi-color-border);
+}
+
+/* Stays in view while its cards scroll by. */
+.tsi-panel__seller > div {
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px 8px;
+  width: max-content;
+  max-width: var(--tsi-card-width);
+  min-height: 28px;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.tsi-panel__seller--wide > div {
+  max-width: calc(2 * var(--tsi-card-width));
+}
+
+.tsi-panel__seller span {
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.tsi-panel :is(.tsi-panel__note, .tsi-panel__empty) a {
+  color: var(--tsi-color-link);
+}
+
+/* An ordered card: where it is, what was paid, and what can be done next. */
+
+.tsi-bought {
+  --tsi-progress: var(--tsi-color-muted);
+  font-size: 13px;
+}
+
+.tsi-bought--coming {
+  --tsi-progress: var(--tsi-color-link);
+}
+
+.tsi-bought--late {
+  --tsi-progress: light-dark(#9a5200, #f0b35c);
+}
+
+.tsi-bought--arrived {
+  --tsi-progress: light-dark(#1a7f45, #6fd39a);
+}
+
+.tsi-bought__progress,
+.tsi-bought__paid,
+.tsi-card__before {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tsi-bought__progress {
+  min-height: 28px;
+  margin-bottom: 4px;
+  padding: 0 4px 0 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tsi-progress) 12%, transparent);
+  color: var(--tsi-progress);
+  font-weight: 600;
+}
+
+.tsi-panel button.tsi-bought__mark {
+  padding: 4px;
+  color: inherit;
+  font-weight: 400;
+}
+
+.tsi-panel button.tsi-bought__mark:hover {
+  text-decoration: underline;
+}
+
+.tsi-bought__paid span {
+  color: var(--tsi-color-muted);
+}
+
+.tsi-bought--canceled .tsi-bought__paid b {
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+/* Above the cards of an order, with a line across all of them. What it says is at the start of the line, and what
+   can be done at the end. Both stay in view, and each is as wide as a card so that they never overlap more than
+   they do above a single one. */
+.tsi-order {
+  display: grid;
+  grid-row: 1;
+  margin-bottom: 12px;
+  padding-top: 8px;
+  border-top: 2px solid color-mix(in srgb, var(--tsi-progress) 60%, transparent);
+}
+
+.tsi-order__text,
+.tsi-order__actions {
+  position: sticky;
+  grid-area: 1 / 1;
+  width: var(--tsi-card-width);
+  line-height: 20px;
+}
+
+.tsi-order__text {
+  left: 0;
+}
+
+.tsi-order__actions {
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  color: var(--tsi-progress);
+  pointer-events: none; /* it can be over the text */
+}
+
+.tsi-order__actions > * {
+  pointer-events: auto;
+}
+
+/* As high as a line of text, also when it is only an icon. */
+.tsi-panel .tsi-order__actions > button {
+  align-items: center;
+  height: 20px;
+  padding: 0;
+}
+
+.tsi-order__status {
+  color: var(--tsi-progress);
+  font-weight: 600;
+}
+
+.tsi-order__seller {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Leaves room for the second action beside it. */
+.tsi-order:has(.tsi-order__actions > :nth-child(2)) .tsi-order__seller {
+  margin-right: 44px;
+}
+
+.tsi-bought__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tsi-card__before span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tsi-icon--check {
+  color: var(--tsi-progress);
+}
+
+.tsi-ordered {
+  width: max-content;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: light-dark(#dff3e6, #1f4a31);
+  color: light-dark(#14532d, #c5efd5);
+  font: 600 12px/20px Inter, Arial, sans-serif;
+}
+
+/* On a search result, opposite the heart. */
+.search-result .tsi-ordered {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  z-index: 2;
+}
+
+.tsi-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr); /* keeps a long name from widening the card */
+  min-width: 0;
+}
+
+:is(.tsi-card, .tsi-panel__seller, .tsi-order) a {
+  color: inherit;
+}
+
+:is(.tsi-card, .tsi-panel__seller, .tsi-order) a:not(:hover) {
+  text-decoration: none;
+}
+
+/* As wide as the text below it, with the picture in the middle. */
+.tsi-card__image {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(var(--tsi-image-height) + 16px);
+  margin-bottom: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  background: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 5%));
+}
+
+.tsi-card__image img {
+  height: var(--tsi-image-height);
+  max-width: 100%;
+  border-radius: 4.5% / 3.2%; /* hides the white corners of the picture */
+  object-fit: contain;
+}
+
+.tsi-card__name {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.tsi-card__name > :first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tsi-card__name .tsi-icon {
+  margin-right: -4px;
+}
+
+.tsi-card__facts,
+.tsi-offer__seller {
+  overflow: hidden;
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tsi-card__market {
+  font-size: 13px;
+}
+
+.tsi-card__market > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tsi-card__market span {
+  color: var(--tsi-color-muted);
+}
+
+.tsi-card .tsi-chart {
+  margin-top: 8px;
+}
+
+/* The same width for most prices, so that the charts line up. */
+.tsi-card .tsi-chart__scale {
+  min-width: 48px;
+}
+
+.tsi-panel .tsi-card__condition {
+  max-width: 100%;
+  height: 24px;
+  margin-left: -4px; /* in line with the text around it */
+  color: var(--tsi-color-muted);
+  font-size: 12px !important;
+  text-overflow: ellipsis;
+}
+
+.tsi-panel .tsi-card__condition.tsi-differs {
+  color: var(--tsi-color-link);
+  font-weight: 600 !important;
+}
+
+.tsi-card__offers {
+  margin-top: 8px;
+}
+
+.tsi-offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.tsi-offer + .tsi-offer {
+  border-top: 1px solid var(--tsi-color-border);
+}
+
+.tsi-offer__seller {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+.tsi-offer__seller a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(.tsi-offer, .tsi-bought, .tsi-card__before) .tsi-icon {
+  padding: 0 4px;
+}
+
+:is(.tsi-offer, .tsi-bought, .tsi-card__before) .tsi-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .tsi-offer:not(:hover) .tsi-icon--star[aria-pressed="false"]:not(:focus-visible) {
+    opacity: 0;
+  }
+}
+
+.tsi-panel .tsi-offer__button,
+.tsi-settings .tsi-offer__button {
+  padding: 1px 10px;
+  border: 1px solid var(--tsi-color-border);
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+  color: var(--tsi-color-link);
+  font: 600 13px/20px Inter, Arial, sans-serif;
+}
+
+.tsi-panel .tsi-offer__button:hover,
+.tsi-settings .tsi-offer__button:hover {
+  border-color: currentColor;
+}
+
+.tsi-panel .tsi-offer__button--on {
+  color: light-dark(#00782a, #a1e8b5);
+}
+
+.tsi-panel .tsi-offer__button--on::before {
+  content: "✓ ";
+}
+
+.tsi-panel .tsi-offer__button:disabled {
+  opacity: 0.5;
+}
+
+/* Not enough room for one row. */
+@media (max-width: 1279px) {
+  .tsi-panel__tools {
+    flex-basis: 100%;
+    order: 1;
+    padding: 0 0 8px 24px;
+  }
+
+  .tsi-panel__filters {
+    margin-left: -12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .add-to-cart__wrapped > .tsi-icon--heart {
+    right: auto;
+    left: 100%;
+    margin: 0 0 0 4px;
+  }
+
+  /* The site's hidden tooltips can stick out, now that the buttons take up space beside them. */
+  .listing-item {
+    overflow-x: clip;
+  }
+
+  .tsi-panel__cards {
+    column-gap: 20px;
+    padding-inline: 16px;
+  }
+
+  .tsi-panel .tsi-panel__summary {
+    gap: 12px;
+    padding-left: 16px;
+  }
+
+  .tsi-panel__tools {
+    gap: 8px 16px;
+    padding-inline: 16px 0;
+  }
+
+  .tsi-panel button.tsi-panel__filter {
+    padding-inline: 8px;
+  }
+
+  /* What is picked says enough. */
+  .tsi-panel__setting > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .tsi-panel__choices > * {
+    padding: 0 4px;
+  }
+}
+
+.tsi-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background: var(--tsi-line);
+  vertical-align: middle;
+}
+
+.tsi-chart {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  color: var(--tsi-color-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.tsi-chart__plot {
+  position: relative;
+  height: 36px;
+  border-bottom: 1px solid var(--tsi-color-border);
+}
+
+.tsi-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tsi-chart polyline {
+  fill: none;
+  stroke: var(--tsi-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.tsi-chart__cursor {
+  position: absolute;
+  inset: 0 auto;
+  width: 1px;
+  background: currentColor;
+  pointer-events: none;
+}
+
+.tsi-chart__tip {
+  position: absolute;
+  bottom: calc(100% + 4px); /* the chart is too short to share */
+  padding: 4px 8px;
+  border: 1px solid var(--tsi-color-border);
+  border-radius: 4px;
+  background: var(--tsi-color-surface);
+  color: var(--tsi-color-text);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tsi-chart__scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.tsi-chart__dates {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Kept apart for colour-blind readers, on both backgrounds. Always used in this order. */
+.tsi-line-0 { --tsi-line: light-dark(#257de0, #338ced); }
+.tsi-line-1 { --tsi-line: light-dark(#f47230, #e76624); }
+.tsi-line-2 { --tsi-line: light-dark(#00b894, #00a888); }
+.tsi-line-3 { --tsi-line: light-dark(#f2a600, #d28e05); }
+.tsi-line-4 { --tsi-line: light-dark(#ee7fac, #e24d8b); }
+.tsi-line-5 { --tsi-line: light-dark(#008a17, #0aac23); }
+.tsi-line-6 { --tsi-line: light-dark(#6a4ce2, #9887ef); }
+.tsi-line-7 { --tsi-line: light-dark(#ec4647, #eb6263); }
+
+/* Dark mode: parts of the page that its CSS does not colour. color-scheme also selects
+   the dark half of light-dark() above. */
+
+html[data-tsi-dark] {
+  color-scheme: dark;
+  background: #212121;
+}
+
+/* Its light colour is the site's own. */
+[data-tsi-dark] .tsi-blocked {
+  color: #b4b6bd;
+}
+
+[data-tsi-dark] .tcg-brand-logo path[fill="black"] {
+  fill: #fff;
+}
+
+/* A plain black icon. */
+[data-tsi-dark] img[src*="certified-hobby-shop-icon"] {
+  filter: invert(1);
+}
+
+[data-tsi-dark] .chart-container canvas,
+[data-tsi-dark] iframe[name^="__zoid__paypal_message"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* These blend white image backgrounds into a light page, which turns images black on a dark one. */
+[data-tsi-dark] img,
+[data-tsi-dark] .image-set__main {
+  mix-blend-mode: normal !important;
+}
+
+[data-tsi-dark] ::placeholder {
+  color: #9a9da6;
+}
+
+/* A frame that does not match the page's colour scheme gets an opaque white backdrop. */
+[data-tsi-dark] iframe {
+  color-scheme: light;
+}
